@@ -23,6 +23,7 @@ final class ProduitController extends AbstractController
         ]);
     }
 
+
     #[Route('/catalogue/{id}', name: 'app_produit_show', requirements: ['id' => '\d+'])]
     public function show(
         Produit $produit
@@ -32,6 +33,23 @@ final class ProduitController extends AbstractController
             'produit' => $produit,
         ]);
     }
+    
+/*    #[Route('/catalogue/{id}', name: 'app_produit_show')]
+    public function show(
+        $id,
+        ProduitRepository $produitRepository
+    ): Response
+    {
+        $produit = $produitRepository->find($id);
+        
+        if (!$produit) {
+            throw $this->createNotFoundException('Produit non trouvé');
+        }
+        
+        return $this->render('produit/show.html.twig', [
+            'produit' => $produit,
+        ]);
+    }*/
 
     #[Route('/catalogue/new', name: 'app_produit_new')]
     public function new(

@@ -1,0 +1,77 @@
+<!-- ==========================================
+     FOOTER (Partial: _footer.html.twig)
+     ========================================== -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="{{ path('app_homepage') }}" class="brand-logo">
+                    <div class="crest-icon"><i class="fas fa-mask"></i></div>
+                    <div class="brand-text">
+                        <span class="brand-name">PENNYWORTH</span>
+                        <span class="brand-sub">Alfred Pennyworth • Gotham City</span>
+                    </div>
+                </a>
+                <p>
+                    « Pourquoi tombons-nous, Maître Bruce ? Pour mieux apprendre à nous relever. »
+                    L'excellence de l'intendance britannique le jour, le support opérationnel de la Batcave la nuit.
+                </p>
+                <div class="footer-status-pill">
+                    <span class="status-dot"></span>
+                    Horloge Grand-Père réglée sur <strong>10h47</strong> • Batcave verrouillée
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h5>Opérations & Services</h5>
+                <ul class="footer-links">
+                    <li><a href="{{ path('app_homepage') }}#prestations">Gérance du Manoir Wayne</a></li>
+                    <li><a href="{{ path('app_homepage') }}#prestations">Maintenance Batmobile & Batwing</a></li>
+                    <li><a href="{{ path('app_homepage') }}#prestations">Galas de la Fondation Wayne</a></li>
+                    <li><a href="{{ path('app_produit') }}">Arsenal & Gadgets WayneTech</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Zones d'Intervention</h5>
+                <ul class="footer-links">
+                    <li><a href="{{ path('app_contact') }}">Bristol Township (Manoir Wayne)</a></li>
+                    <li><a href="{{ path('app_contact') }}">Toit du Commissariat GCPD</a></li>
+                    <li><a href="{{ path('app_contact') }}">Tour Wayne Enterprises (Downtown)</a></li>
+                    <li><a href="{{ path('app_contact') }}">Périmètre de Sécurité d'Arkham</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Accréditations Secrètes</h5>
+                <ul class="footer-links">
+                    <li>
+                        <a href="#" class="btn-open-brochure">
+                            <i class="fas fa-user-secret gold-highlight"></i> Protocole « Identité Secrète »
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_a_propos') }}">
+                            <i class="fas fa-medal gold-highlight"></i> Ancien Agent SAS & Royal Air Force
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="btn-open-vcard">
+                            <i class="fas fa-id-badge gold-highlight"></i> Carte d'Accès Batcave (vCard)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                © {{ "now"|date("Y") }} Alfred Pennyworth • Wayne Family Stewardship. Démonstration pédagogique Symfony / Twig (BUT MMI).
+            </div>
+            <div>
+                <i class="fas fa-shield-halved"></i> Connexion chiffrée par Bat-Ordinateur v9.4
+            </div>
+        </div>
+    </div>
+</footer>
+

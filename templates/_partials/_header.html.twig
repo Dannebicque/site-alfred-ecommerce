@@ -1,0 +1,65 @@
+<!-- ==========================================
+     HEADER & NAVIGATION (Partial: _header.html.twig)
+     ========================================== -->
+<header class="site-header" id="main-header">
+    <div class="container nav-container">
+        <a href="{{ path('app_homepage') }}" class="brand-logo" title="Retour au Manoir Wayne">
+            <div class="crest-icon">
+                <i class="fas fa-mask"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">PENNYWORTH</span>
+                <span class="brand-sub">Wayne Manor • Intendance & Batcave</span>
+            </div>
+        </a>
+
+        <nav aria-label="Navigation principale">
+            <ul class="nav-links" id="nav-menu">
+                <li>
+                    <a href="{{ path('app_homepage') }}" class="nav-link {{ app.current_route == 'app_homepage' ? 'active' : '' }}">
+                        Manoir
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_homepage') }}#prestations" class="nav-link">
+                        Prestations
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_homepage') }}#simulateur" class="nav-link">
+                        Bat-Simulateur
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_produit') }}" class="nav-link {{ app.current_route starts with 'app_produit' ? 'active' : '' }}">
+                        <i class="fas fa-bolt bat-accent-icon"></i> Bat-Arsenal
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_a_propos') }}" class="nav-link {{ app.current_route == 'app_a_propos' ? 'active' : '' }}">
+                        Dossier Secret
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_contact') }}" class="nav-link {{ app.current_route starts with 'app_contact' ? 'active' : '' }}">
+                        Bat-Contact
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <button type="button" class="btn-bat-signal" id="bat-signal-toggle" title="Allumer / Éteindre le Bat-Signal (Mode Batcave)">
+                <i class="fas fa-lightbulb"></i>
+                <span>Bat-Signal</span>
+            </button>
+            <a href="{{ path('app_contact') }}" class="btn btn-outline-gold">
+                <i class="fas fa-phone-volume"></i> Ligne Rouge
+            </a>
+            <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Menu mobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+

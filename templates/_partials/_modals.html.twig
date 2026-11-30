@@ -1,0 +1,87 @@
+<!-- ==========================================
+     MODALS & BAT-SIGNAL SKY EFFECT (Partial: _modals.html.twig)
+     ========================================== -->
+
+<!-- Projecteur Bat-Signal dans le ciel nocturne -->
+<div class="bat-signal-sky" id="bat-signal-sky" aria-hidden="true">
+    <div class="bat-beam"></div>
+    <div class="bat-emblem-projection">
+        <i class="fas fa-mask"></i>
+        <span>GOTHAM BATSIGNAL ACTIVE</span>
+    </div>
+</div>
+
+<!-- Modale Carte de Visite / Accréditation Batcave -->
+<div class="modal-overlay" id="vcard-modal" role="dialog" aria-modal="true" aria-labelledby="vcard-title">
+    <div class="modal-content">
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+        <div class="confidential-badge">
+            <i class="fas fa-fingerprint"></i> Accréditation Niveau Oméga • Batcave
+        </div>
+        <h3 id="vcard-title" class="font-cinzel" style="color: #fff; font-size: 1.5rem; margin-bottom: 0.5rem;">
+            Alfred Thaddeus Crane Pennyworth
+        </h3>
+        <p style="color: var(--sage-light); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Majordome en Chef du Manoir Wayne • Opérateur Tactique & Chirurgien de Terrain
+        </p>
+
+        <div class="bat-dossier-list">
+            <div class="dossier-row">
+                <span><i class="fas fa-map-marker-alt"></i> Adresse officielle :</span>
+                <strong>1007 Mountain Drive, Gotham City</strong>
+            </div>
+            <div class="dossier-row">
+                <span><i class="fas fa-clock"></i> Accès secret :</span>
+                <strong>Horloge Grand-Père → 10h47 (Heure de l'incident)</strong>
+            </div>
+            <div class="dossier-row">
+                <span><i class="fas fa-phone-alt"></i> Ligne Rouge GCPD :</span>
+                <strong>Canal Chiffré #04-BAT-GORDON</strong>
+            </div>
+            <div class="dossier-row">
+                <span><i class="fas fa-mug-hot"></i> Spécialité :</span>
+                <strong>Thé Earl Grey, Homard Thermidor & Sutures Kevlar</strong>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1.8rem;">
+            <a href="{{ path('app_contact') }}" class="btn btn-gold" style="flex: 1;">
+                <i class="fas fa-satellite-dish"></i> Contacter la Batcave
+            </a>
+            <button type="button" class="btn btn-glass" data-close-modal>
+                Fermer
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modale Protocole Identité Secrète / Brochure -->
+<div class="modal-overlay" id="brochure-modal" role="dialog" aria-modal="true" aria-labelledby="brochure-title">
+    <div class="modal-content">
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+        <div class="confidential-badge">
+            <i class="fas fa-user-secret"></i> Charte « Wayne NDA » • Top Secret
+        </div>
+        <h3 id="brochure-title" class="font-cinzel" style="color: #fff; font-size: 1.45rem; margin-bottom: 0.8rem;">
+            Protocole de Confidentialité de Gotham
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.2rem;">
+            En sollicitant les services de M. Alfred Pennyworth, vous bénéficiez des mêmes standards de sécurité que Maître Bruce Wayne :
+        </p>
+        <ul class="service-features-list" style="margin-bottom: 1.8rem;">
+            <li><i class="fas fa-check-circle"></i> <strong>Article 1 :</strong> Ce qui se passe dans la Batcave reste dans la Batcave.</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Article 2 :</strong> Aucun journaliste (même Vicki Vale ou Clark Kent) ne franchit le vestibule sans autorisation.</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Article 3 :</strong> Toute tache de peinture violette (Joker) ou point d'interrogation vert (Riddler) sur vos tapis d'Orient est éliminé avant l'aube.</li>
+        </ul>
+        <button type="button" class="btn btn-gold" data-close-modal style="width: 100%;">
+            <i class="fas fa-shield-alt"></i> J'ai compris le Protocole
+        </button>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-msg" id="alfred-toast" role="status" aria-live="polite">
+    <i class="fas fa-mask" style="color: #f5c518; font-size: 1.2rem;"></i>
+    <span id="alfred-toast-text">« À votre service, Maître Bruce. »</span>
+</div>
+
