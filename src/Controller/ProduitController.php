@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Produit;
 use App\Repository\ProduitRepository;
+use App\Service\PanierService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,11 +27,17 @@ final class ProduitController extends AbstractController
 
     #[Route('/catalogue/{id}', name: 'app_produit_show', requirements: ['id' => '\d+'])]
     public function show(
-        Produit $produit
+        Produit $produit,
+        PanierService $panierService,
     ): Response
     {
+        $quantitePanier = $produit->getId() !== null
+            ? $panierService->getQuantiteProduit($produit->getId())
+            : 0;
+
         return $this->render('produit/show.html.twig', [
             'produit' => $produit,
+            'quantitePanier' => $quantitePanier,
         ]);
     }
     

@@ -48,7 +48,18 @@
             </ul>
         </nav>
 
+        {% set panier_session = app.session ? app.session.get('panier', {}) : {} %}
+        {% set panier_count = 0 %}
+        {% for qte in panier_session %}
+            {% set panier_count = panier_count + qte %}
+        {% endfor %}
+
         <div class="nav-actions">
+            <a href="{{ path('app_panier') }}" class="btn-cart-nav {{ app.current_route == 'app_panier' ? 'active' : '' }}" title="Voir mon panier">
+                <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                <span class="cart-nav-label">Panier</span>
+                <span class="cart-nav-badge">{{ panier_count }}</span>
+            </a>
             <button type="button" class="btn-bat-signal" id="bat-signal-toggle" title="Allumer / Éteindre le Bat-Signal (Mode Batcave)">
                 <i class="fas fa-lightbulb"></i>
                 <span>Bat-Signal</span>

@@ -1,0 +1,179 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Panier • Arsenal WayneTech{% endblock %}
+{% block meta_description %}Consultez et gérez votre panier d'équipements WayneTech conservé en session (mode client déconnecté).{% endblock %}
+
+{% block page_banner %}
+    <section class="page-hero-banner">
+        <div class="container text-center">
+            <div class="section-label">Session Locale • Mode Client Déconnecté</div>
+            <h1 class="section-title">Votre <span class="gold-text">Panier</span></h1>
+            <p class="section-subtitle" style="margin-bottom: 0;">
+                Sélection d'équipements tactiques mémorisée dans votre session navigateur (identifiant produit &amp; quantité).
+            </p>
+        </div>
+    </section>
+{% endblock %}
+
+{% block body %}
+    <section class="section-padding cart-section" style="padding-top: 3rem;">
+        <div class="container">
+            <nav class="product-breadcrumb" aria-label="Fil d'Ariane">
+                <a href="{{ path('app_produit') }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Retour à l'arsenal</a>
+                <span aria-current="page">Panier ({{ totalQuantite }} article{{ totalQuantite > 1 ? 's' : '' }})</span>
+            </nav>
+
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="flash-alert flash-{{ label }}" role="status">
+                        <i class="fas {{ label == 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-check' }}" aria-hidden="true"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {% if items is not empty %}
+                <div class="cart-layout">
+                    <div class="cart-items-list">
+                        {% for item in items %}
+                            {% set produit = item.produit %}
+                            <article class="cart-item-card">
+                                <a href="{{ path('app_produit_show', {id: produit.id}) }}" class="cart-item-visual">
+                                    <img src="{{ asset('images/' ~ produit.image) }}"
+                                         alt="{{ produit.nom }}"
+                                         onerror="this.onerror=null;this.src='{{ asset('images/batarang.png') }}';">
+                                </a>
+
+                                <div class="cart-item-info">
+                                    <div class="cart-item-header">
+                                        <h3>
+                                            <a href="{{ path('app_produit_show', {id: produit.id}) }}">{{ produit.nom }}</a>
+                                        </h3>
+                                        <span class="cart-item-unit-price">
+                                            {{ item.prixUnitaire|number_format(2, ',', ' ') }} € / u.
+                                        </span>
+                                    </div>
+
+                                    <p class="cart-item-stock">
+                                        <i class="fas fa-boxes-stacked" aria-hidden="true"></i>
+                                        Stock disponible : {{ produit.quantite }} unité{{ produit.quantite > 1 ? 's' : '' }}
+                                        • ID #{{ produit.id }}
+                                    </p>
+
+                                    <div class="cart-item-controls-row">
+                                        <div class="cart-qty-stepper">
+                                            <form method="post" action="{{ path('app_panier_diminuer', {id: produit.id}) }}">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('panier_diminuer_' ~ produit.id) }}">
+                                                <button type="submit" class="cart-step-btn" title="Diminuer la quantité" aria-label="Diminuer la quantité de {{ produit.nom }}">
+                                                    <i class="fas fa-minus" aria-hidden="true"></i>
+                                                </button>
+                                            </form>
+
+                                            <form method="post" action="{{ path('app_panier_modifier', {id: produit.id}) }}" class="cart-qty-direct-form">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('panier_modifier_' ~ produit.id) }}">
+                                                <input type="number"
+                                                       name="quantite"
+                                                       value="{{ item.quantite }}"
+                                                       min="1"
+                                                       max="{{ produit.quantite }}"
+                                                       class="cart-step-input"
+                                                       aria-label="Quantité pour {{ produit.nom }}">
+                                                <button type="submit" class="cart-step-apply" title="Mettre à jour la quantité">
+                                                    OK
+                                                </button>
+                                            </form>
+
+                                            <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('panier_ajouter_' ~ produit.id) }}">
+                                                <input type="hidden" name="quantite" value="1">
+                                                <button type="submit"
+                                                        class="cart-step-btn"
+                                                        title="Augmenter la quantité"
+                                                        aria-label="Augmenter la quantité de {{ produit.nom }}"
+                                                        {{ item.quantite >= produit.quantite ? 'disabled' : '' }}>
+                                                    <i class="fas fa-plus" aria-hidden="true"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+
+                                        <div class="cart-item-subtotal-wrap">
+                                            <span class="cart-subtotal-label">Sous-total</span>
+                                            <strong class="cart-item-subtotal">{{ item.sousTotal|number_format(2, ',', ' ') }} €</strong>
+                                        </div>
+
+                                        <form method="post" action="{{ path('app_panier_supprimer', {id: produit.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('panier_supprimer_' ~ produit.id) }}">
+                                            <button type="submit" class="cart-remove-btn" title="Retirer du panier" aria-label="Retirer {{ produit.nom }} du panier">
+                                                <i class="fas fa-trash-can" aria-hidden="true"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+
+                    <aside class="cart-summary-card">
+                        <div class="confidential-badge">
+                            <i class="fas fa-user-clock" aria-hidden="true"></i> Client Déconnecté (Session)
+                        </div>
+
+                        <h2 class="font-cinzel cart-summary-title">Récapitulatif</h2>
+
+                        <div class="bat-dossier-list">
+                            <div class="dossier-row">
+                                <span>Références distinctes :</span>
+                                <strong>{{ items|length }}</strong>
+                            </div>
+                            <div class="dossier-row">
+                                <span>Nombre total d'articles :</span>
+                                <strong>{{ totalQuantite }} unité{{ totalQuantite > 1 ? 's' : '' }}</strong>
+                            </div>
+                            <div class="dossier-row">
+                                <span>Stockage :</span>
+                                <strong>Session PHP (<code>id =&gt; qté</code>)</strong>
+                            </div>
+                        </div>
+
+                        <div class="cart-total-box">
+                            <span>Total estimé</span>
+                            <strong class="cart-total-amount">{{ total|number_format(2, ',', ' ') }} €</strong>
+                        </div>
+
+                        <div class="cart-summary-actions">
+                            <a href="{{ path('app_produit') }}" class="btn btn-gold" style="width: 100%;">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Continuer mes achats
+                            </a>
+
+                            <form method="post" action="{{ path('app_panier_vider') }}" style="width: 100%;">
+                                <input type="hidden" name="_token" value="{{ csrf_token('panier_vider') }}">
+                                <button type="submit" class="btn btn-outline-gold" style="width: 100%;">
+                                    <i class="fas fa-trash" aria-hidden="true"></i> Vider le panier
+                                </button>
+                            </form>
+                        </div>
+
+                        <p class="cart-guest-note">
+                            <i class="fas fa-circle-info" aria-hidden="true"></i>
+                            Mode visiteur actif : votre panier est conservé durant votre session sans authentification requise.
+                        </p>
+                    </aside>
+                </div>
+            {% else %}
+                <div class="empty-arsenal-box text-center">
+                    <img src="{{ asset('images/batarang.png') }}" alt="Batarang"
+                         style="width: 90px; margin: 0 auto 1.2rem;">
+                    <h2 class="font-cinzel" style="color: #fff; margin-bottom: 0.6rem;">
+                        Votre panier est actuellement vide
+                    </h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Aucun équipement n'est encore enregistré dans votre session. Parcourez le catalogue pour ajouter vos premiers gadgets WayneTech.
+                    </p>
+                    <a href="{{ path('app_produit') }}" class="btn btn-gold">
+                        <i class="fas fa-bolt" aria-hidden="true"></i> Explorer le Bat-Arsenal
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

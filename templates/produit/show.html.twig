@@ -21,6 +21,15 @@
                 <span aria-current="page">{{ produit.nom }}</span>
             </nav>
 
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="flash-alert flash-{{ label }}" role="status">
+                        <i class="fas {{ label == 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-check' }}" aria-hidden="true"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
             <div class="product-detail">
                 <div class="product-detail-visual">
                     <img src="{{ asset('images/' ~ produit.image) }}"
@@ -56,14 +65,57 @@
                     {% endif %}
 
                     <div class="product-detail-actions">
+                        {% if quantitePanier > 0 %}
+                            <div class="cart-in-session-pill">
+                                <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                                <span>Déjà <strong>{{ quantitePanier }}</strong> unité{{ quantitePanier > 1 ? 's' : '' }} dans votre panier</span>
+                            </div>
+                        {% endif %}
+
                         {% if produit.quantite > 0 %}
-                            <a href="{{ path('app_contact', {sujet: 'Réquisition équipement : ' ~ produit.nom}) }}" class="btn btn-gold">
+                            {% set restant = produit.quantite - quantitePanier %}
+                            {% if restant > 0 %}
+                                <form method="post" action="{{ path('app_panier_ajouter', {id: produit.id}) }}" class="product-cart-form">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('panier_ajouter_' ~ produit.id) }}">
+                                    <div class="cart-qty-field">
+                                        <label for="quantite-ajout" class="cart-qty-label">Quantité</label>
+                                        <input type="number"
+                                               id="quantite-ajout"
+                                               name="quantite"
+                                               value="1"
+                                               min="1"
+                                               max="{{ restant }}"
+                                               class="form-input cart-qty-input"
+                                               required>
+                                    </div>
+                                    <button type="submit" class="btn btn-gold cart-add-btn">
+                                        <i class="fas fa-cart-plus" aria-hidden="true"></i> Ajouter au panier
+                                    </button>
+                                </form>
+                            {% else %}
+                                <a href="{{ path('app_panier') }}" class="btn btn-gold">
+                                    <i class="fas fa-bag-shopping" aria-hidden="true"></i> Stock max atteint • Voir mon panier
+                                </a>
+                            {% endif %}
+
+                            {% if quantitePanier > 0 and restant > 0 %}
+                                <a href="{{ path('app_panier') }}" class="btn btn-glass">
+                                    <i class="fas fa-bag-shopping" aria-hidden="true"></i> Voir mon panier ({{ quantitePanier }})
+                                </a>
+                            {% endif %}
+
+                            <a href="{{ path('app_contact', {sujet: 'Réquisition équipement : ' ~ produit.nom}) }}" class="btn btn-outline-gold">
                                 <i class="fas fa-shield-halved" aria-hidden="true"></i> Demander cet équipement
                             </a>
                         {% else %}
                             <a href="{{ path('app_contact', {sujet: 'Disponibilité de l’équipement : ' ~ produit.nom}) }}" class="btn btn-outline-gold">
                                 <i class="fas fa-envelope" aria-hidden="true"></i> Demander sa disponibilité
                             </a>
+                            {% if quantitePanier > 0 %}
+                                <a href="{{ path('app_panier') }}" class="btn btn-glass">
+                                    <i class="fas fa-bag-shopping" aria-hidden="true"></i> Voir mon panier
+                                </a>
+                            {% endif %}
                         {% endif %}
                         <a href="{{ path('app_produit') }}" class="product-back-link">Continuer à explorer l'arsenal</a>
                     </div>
